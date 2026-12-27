@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Tune on the Stairs</title>
+<meta name="description" content="A short animated film. For twenty-two years she washed these stairs and hummed the same tune. A year after she died, her daughter remembers nine notes of it.">
+<meta name="theme-color" content="#0c3b34">
+<link rel="canonical" href="https://madebyicelandapps.github.io/the-tune-on-the-stairs-film/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Tune on the Stairs">
+<meta property="og:description" content="A short animated film. Her daughter remembers nine notes. The rest is still in the building.">
+<meta property="og:url" content="https://madebyicelandapps.github.io/the-tune-on-the-stairs-film/">
+<meta property="og:image" content="https://madebyicelandapps.github.io/the-tune-on-the-stairs-film/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Looking down a stairwell as a glowing thread spirals to the tiled floor">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cormorant;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:Alegreya Sans;font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Alegreya Sans;font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+:root{--gloss:#0c3b34;--gloss-deep:#072620;--rail:#a8452a;--thread:#ffd77a;--chalk:#f2ead6;--tile:#cbb68a;
+--gutter:max(1.25rem,env(safe-area-inset-left));--wide:78rem}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gloss);color:var(--chalk);font:400 1.125rem/1.6 "Alegreya Sans",system-ui,sans-serif}
+img,video,svg{display:block;max-width:100%}
+a{color:var(--thread);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--thread);outline-offset:4px}
+
+/* the landing: plaster and lamplight above, a red line, gloss green below */
+.landing{position:relative;background:var(--gloss-deep);border-bottom:.5rem solid var(--rail)}
+.view img{width:100%;height:min(88svh,60rem);object-fit:cover;object-position:46% 0}
+.view::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(to top,var(--gloss-deep) 14%,rgb(5 26 22/.8) 55%,transparent);pointer-events:none}
+.title{position:absolute;inset:auto var(--gutter) 1.75rem;z-index:1}
+h1{margin:0;font:500 clamp(2.9rem,14.5vw,6.6rem)/.92 Cormorant,Georgia,serif;letter-spacing:.09em;text-transform:uppercase}
+h1 span{display:block;font-size:.585em;line-height:1.15;letter-spacing:.125em}
+.play{display:inline-flex;align-items:center;gap:.8rem;margin:1.35rem 0 .95rem;padding:.8rem 1.6rem .85rem 1.3rem;background:var(--thread);color:#1d1503;font-weight:700;font-size:1.25rem;line-height:1.2;text-decoration:none;clip-path:polygon(.7rem 0,100% 0,100% calc(100% - .7rem),calc(100% - .7rem) 100%,0 100%,0 .7rem)}
+.play::before{content:"";width:.9rem;height:1.05rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.play:hover{background:#ffe7ab}
+.play:focus-visible{outline:0;background:#fff;box-shadow:inset 0 0 0 4px var(--rail)}
+.title p{margin:0;max-width:26rem;line-height:1.45}
+video{width:100%;aspect-ratio:12/5;max-height:100svh;background:#000}
+.landing.playing .view,.landing.playing .title,.landing:not(.playing) video{display:none}
+.fail{margin:0;padding:1rem var(--gutter)}
+
+main,footer{max-width:var(--wide);margin:auto;padding-inline:var(--gutter)}
+.lead{margin:0;padding-block:clamp(3rem,9vw,7rem) clamp(2.5rem,6vw,4.5rem);max-width:21em;font:500 clamp(1.7rem,4.1vw,3rem)/1.22 Cormorant,Georgia,serif;text-wrap:pretty}
+.tune{margin:0}
+.tune svg{width:100%;height:auto;overflow:visible}
+.tune path{fill:none;stroke:var(--thread);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 7px rgb(255 190 80/.75))}
+.tune figcaption{margin-top:.9rem;max-width:34rem}
+
+/* four flats, one step down each */
+.flats{list-style:none;margin:0;padding:clamp(3.5rem,9vw,7rem) 0}
+.flats li+li{margin-top:3.25rem}
+.flats img{width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-bottom:.35rem solid var(--rail)}
+.flats p{margin:1rem 0 0;font:500 clamp(1.55rem,2.6vw,2.1rem)/1.22 Cormorant,Georgia,serif;text-wrap:balance}
+@media (max-width:47.99rem){.flats img{width:calc(100% + 2*var(--gutter));max-width:none;margin-inline:calc(-1*var(--gutter));aspect-ratio:3/2}}
+@media (min-width:48rem){
+ .title{inset:auto auto clamp(2rem,5vw,4rem) max(var(--gutter),calc((100vw - var(--wide))/2 + var(--gutter)))}
+ h1{font-size:clamp(4rem,7.4vw,6.8rem)}
+ .view img{object-position:50% 60%}
+ .view::after{inset:0 auto 0 0;height:auto;width:60%;background:linear-gradient(to right,rgb(4 20 17/.9),rgb(4 20 17/.62) 55%,transparent)}
+ .flats li{width:62%}
+ .flats li:nth-child(2){margin-left:12.66%}.flats li:nth-child(3){margin-left:25.33%}.flats li:nth-child(4){margin-left:38%}
+ .flats li+li{margin-top:2.5rem}
+}
+
+details{margin-block:clamp(3.5rem,8vw,6rem) 0;border-top:.35rem solid var(--rail)}
+summary{padding:1.1rem 0;cursor:pointer;font:600 1.6rem/1.25 Cormorant,Georgia,serif}
+summary small{display:block;font:400 1.05rem/1.5 "Alegreya Sans",system-ui,sans-serif}
+details p{max-width:38rem;margin:0 0 1.1rem}
+footer{padding-block:3rem 3.5rem}
+footer p{max-width:42rem;margin:0 0 .9rem}
+.floor{height:7rem;background:conic-gradient(#1c1a17 25%,var(--tile) 0 50%,#1c1a17 0 75%,var(--tile) 0) 50% 0/7rem 7rem;border-top:.5rem solid var(--rail)}
+</style>
+</head>
+<body>
+<header class="landing" id="film">
+  <picture class="view">
+    <source media="(min-width:48rem)" srcset="img/stairs-wide-1400.webp 1400w, img/stairs-wide.webp 2400w" sizes="100vw" width="2400" height="1200">
+    <img src="img/stairs-tall.webp" width="1200" height="2000" alt="Looking down a stairwell at night. A glowing golden thread spirals past the red banisters towards a tiled floor." fetchpriority="high">
+  </picture>
+  <div class="title">
+    <h1>The Tune <span>on the Stairs</span></h1>
+    <a class="play" href="film.mp4">Play the film</a>
+    <p>2 minutes 44 seconds, with sound. It is about grief, and one of its stories is the loss of a baby.</p>
+  </div>
+  <video src="film.mp4" poster="img/piano.webp" controls preload="none" aria-label="The Tune on the Stairs"></video>
+  <p class="fail" role="alert" hidden>The film didn’t load. Check your connection and reload the page, or <a href="film.mp4">open the video file</a>.</p>
+</header>
+<main>
+  <p class="lead">For twenty-two years she washed these stairs, and hummed while she worked. Always the same tune. A year after she died, her daughter sits down to play it.</p>
+  <figure class="tune">
+    <svg viewBox="0 0 1000 180" role="img" aria-label="Nine notes drawn as a line that stops two thirds of the way across"><path d="M11.8 114.0 L49.4 114.0 L67.1 74.0 L104.6 74.0 L122.3 94.0 L159.8 94.0 L177.5 144.0 L270.3 144.0 L287.9 164.0 L325.5 164.0 L343.2 114.0 L380.7 114.0 L398.4 94.0 L435.9 94.0 L453.6 74.0 L491.2 74.0 L508.8 94.0 L656.8 94.0"/></svg>
+    <figcaption>What her daughter remembers: nine notes, one of them wrong.</figcaption>
+  </figure>
+  <ol class="flats">
+    <li><img src="img/piano.webp" srcset="img/piano-960.webp 960w, img/piano.webp 1920w" sizes="(min-width:48rem) 62vw, 145vw" width="1920" height="800" loading="lazy" alt="A young woman in a red jacket bends over a piano by lamplight. Snow falls outside."><p>Nobody ever wrote it down.</p></li>
+    <li><img src="img/plates.webp" srcset="img/plates-960.webp 960w, img/plates.webp 1920w" sizes="(min-width:48rem) 62vw, 145vw" width="1920" height="800" loading="lazy" alt="A white-haired man stands in his kitchen drying a plate. The tune crosses the wall above him as a glowing line."><p>The man next door dries two plates. He only ever uses one.</p></li>
+    <li><img src="img/cot.webp" srcset="img/cot-960.webp 960w, img/cot.webp 1920w" sizes="(min-width:48rem) 62vw, 145vw" width="1920" height="800" loading="lazy" alt="A man stands at a moonlit window with his hands on an empty cot that glows from inside."><p>The cot goes back to the shop on Monday.</p></li>
+    <li><img src="img/waltz.webp" srcset="img/waltz-960.webp 960w, img/waltz.webp 1920w" sizes="(min-width:48rem) 62vw, 145vw" width="1920" height="800" loading="lazy" alt="An old woman in a long plum dress dances alone. Her shadow on the striped wallpaper is dancing with someone."><p>Some nights she knows what year it is. Some nights he comes to dance.</p></li>
+  </ol>
+  <figure class="tune">
+    <svg viewBox="0 0 1000 180" role="img" aria-label="The whole tune drawn as one unbroken line, all the way across"><path d="M9.9 114.0 L23.7 114.0 L37.5 114.0 L51.3 114.0 L67.1 74.0 L132.2 74.0 L148.0 94.0 L161.8 94.0 L177.5 144.0 L215.1 144.0 L232.7 44.0 L270.3 44.0 L287.9 64.0 L325.5 64.0 L343.2 114.0 L408.3 114.0 L424.1 94.0 L437.9 94.0 L453.6 24.0 L491.2 24.0 L508.8 94.0 L656.8 94.0 L674.5 74.0 L712.1 74.0 L729.7 94.0 L767.3 94.0 L784.9 164.0 L822.5 164.0 L840.2 114.0 L988.2 114.0"/></svg>
+    <figcaption>The whole tune. Every note was still in the building.</figcaption>
+  </figure>
+  <details>
+    <summary>Read the whole story <small>For anyone who can’t see or hear the film. It gives away the ending.</small></summary>
+    <p>For twenty-two years a woman washes the stairs of one building and hums while she works, always the same tune. Then, one winter, the stairs go quiet, and the lamps go out floor by floor.</p>
+    <p>A year later, on a snowy night, her daughter sits at the piano and tries to play it. She remembers nine notes. Nobody ever wrote the tune down.</p>
+    <p>The notes pass through the wall as a glowing thread. Next door, a man is drying two plates, though he only ever uses one. He hums along and puts the wrong note right. In another flat a man stands beside an empty cot that goes back to the shop on Monday. It glows while a music box plays, and then it goes dark. An old woman waltzes alone to a gramophone, and her shadow on the wall has a partner.</p>
+    <p>On the landing, an old man opens his door. Every morning, at ten past six, he used to open it to tell the woman on the stairs something. Every morning he said good morning instead. He hums the end of the tune.</p>
+    <p>The whole tune runs down through the stairwell and the lamps come back on. By morning the daughter is playing all of it, and her mother is on the stairs again, wound out of golden thread. She passes the old man’s door. He raises his hand and says, “Good morning.”</p>
+    <p>She climbs past the window to the top landing, stands in the sun, and comes undone. The thread settles on the floor in loose loops. The stairs are empty. The last words are “for everyone we forgot to record”.</p>
+  </details>
+</main>
+<footer>
+  <p>Made with Claude. The sets, the people, the animation, the light, the score and the sound were all made in code.</p>
+  <p>The instruments come from the MuseScore General soundfont by S. Christian Collins and contributors, played by FluidSynth. The pictures were ray traced with Intel Embree and cleaned up with Open Image Denoise. The lettering is Cormorant Garamond and Alegreya Sans.</p>
+  <p><a href="film.mp4" download="The Tune on the Stairs.mp4">Download the film</a> (66 MB)</p>
+</footer>
+<div class="floor" aria-hidden="true"></div>
+<script>
+(() => {
+  const box = document.querySelector('.landing'), v = box.querySelector('video'), go = box.querySelector('.play'), fail = box.querySelector('.fail');
+  go.addEventListener('click', async e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    box.classList.add('playing'); fail.hidden = true;
+    scrollTo(0, 0);
+    v.play().catch(() => {});          // iPhones open the player full screen by themselves
+    if (matchMedia('(pointer: coarse)').matches && v.requestFullscreen) {
+      try { await v.requestFullscreen(); await screen.orientation.lock('landscape'); } catch {}
+    } else v.focus({ preventScroll: true });
+  });
+  v.addEventListener('error', () => { if (box.classList.contains('playing')) fail.hidden = false; });
+  v.addEventListener('ended', async () => {
+    if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch {} }
+    box.classList.remove('playing'); go.textContent = 'Play it again'; go.focus({ preventScroll: true });
+  });
+})();
+</script>
+</body>
+</html>
